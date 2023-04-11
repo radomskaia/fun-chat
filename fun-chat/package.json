@@ -1,0 +1,61 @@
+{
+  "name": "fun-chat",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Chat with friends.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "format": "prettier --write .",
+    "deploy": "npm run build && npx gh-pages -d dist -e fun-chat",
+    "ci:format": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint --ext ts .",
+    "lint:fix": "eslint --ext ts --fix .",
+    "stylelint": "stylelint \"**/*.css\"",
+    "stylelint:fix": "stylelint \"**/*.css\" --fix",
+    "prepare": "cd .. && husky install fun-chat/.husky"
+  },
+  "lint-staged": {
+    "*": [
+      "prettier --write --ignore-unknown"
+    ],
+    "*.css": [
+      "stylelint --fix"
+    ],
+    "*.ts": [
+      "eslint --max-warnings 0"
+    ]
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^17.5.1",
+    "@commitlint/config-conventional": "^17.4.4",
+    "@typescript-eslint/eslint-plugin": "^5.58.0",
+    "@typescript-eslint/parser": "^5.58.0",
+    "eslint": "^8.38.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-config-airbnb-typescript": "^17.0.0",
+    "eslint-config-prettier": "^8.8.0",
+    "eslint-import-resolver-typescript": "^3.5.5",
+    "eslint-plugin-import": "^2.27.5",
+    "eslint-plugin-prettier": "^4.2.1",
+    "gh-pages": "^5.0.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^13.2.1",
+    "prettier": "^2.8.7",
+    "stylelint": "^15.4.0",
+    "stylelint-config-standard": "^32.0.0",
+    "stylelint-declaration-block-no-ignored-properties": "^2.7.0",
+    "stylelint-order": "^6.0.3",
+    "typescript": "~5.0.4",
+    "vite": "^4.2.1"
+  },
+  "dependencies": {
+    "autoprefixer": "^10.4.14",
+    "modern-normalize": "^1.1.0",
+    "vite-plugin-checker": "^0.5.6",
+    "vite-tsconfig-paths": "^4.1.0"
+  }
+}

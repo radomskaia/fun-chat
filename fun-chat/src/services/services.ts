@@ -1,0 +1,14 @@
+import { DIContainer } from "@/services/di-container";
+import { ServiceName } from "@/types/di-container-types";
+import { Router } from "@/services/router";
+import { EventEmitter } from "@/services/event-emitter";
+import { SessionStorage } from "@/services/session-storage";
+import { Validator } from "@/services/validator";
+
+export function registerServices(): void {
+  const diContainer = DIContainer.getInstance();
+  diContainer.register(ServiceName.ROUTER, Router);
+  diContainer.register(ServiceName.EVENT_EMITTER, EventEmitter);
+  diContainer.register(ServiceName.STORAGE, SessionStorage);
+  diContainer.register(ServiceName.VALIDATOR, Validator);
+}
