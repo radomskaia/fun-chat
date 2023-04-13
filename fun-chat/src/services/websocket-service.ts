@@ -1,6 +1,7 @@
 import type { Injectable } from "@/types/di-container-types";
 import { ServiceName } from "@/types/di-container-types";
-import { TYPES, API_URL } from "@/constants/websocket-constants";
+import { API_URL } from "@/constants/websocket-constants";
+import { ResponseTypes } from "@/types/websocket-types";
 
 export class WebSocketService implements Injectable {
   public name = ServiceName.WEBSOCKET;
@@ -19,10 +20,16 @@ export class WebSocketService implements Injectable {
     this.socket.addEventListener("message", (event) => {
       this.onMessage(event);
     });
+    this.requestFromServer(ResponseTypes.EXTERNAL_LOGIN, {
+      action: () => console.info("EXTERNAL_LOGIN"),
+    });
+    this.requestFromServer(ResponseTypes.EXTERNAL_LOGOUT, {
+      action: () => console.info("EXTERNAL_LOGOUT"),
+    });
   }
 
   public requestToServer(
-    type: TYPES,
+    type: ResponseTypes,
     payload: unknown,
     action: {
       error: (error: string) => void;
@@ -35,7 +42,7 @@ export class WebSocketService implements Injectable {
   }
 
   public requestFromServer(
-    type: TYPES,
+    type: ResponseTypes,
     action: {
       action: (data?: unknown) => void;
     }
@@ -43,7 +50,7 @@ export class WebSocketService implements Injectable {
     this.responseActions.set(type, action);
   }
 
-  private send(id: string, type: TYPES, payload: unknown): void {
+  private send(id: string, type: ResponseTypes, payload: unknown): void {
     const data = {
       id,
       type,
@@ -56,7 +63,7 @@ export class WebSocketService implements Injectable {
     const data = JSON.parse(event.data);
     const id: string = data.id || data.type;
     const action = this.responseActions.get(id);
-    if (data.type === TYPES.ERROR && action?.error) {
+    if (data.type === ResponseTypes.ERROR && action?.error) {
       action.error(data.payload.error);
     } else {
       action?.action(data.payload.data);

@@ -2,29 +2,32 @@ import { ZERO } from "@/constants/constants";
 import type { Injectable } from "@/types/di-container-types";
 import { ServiceName } from "@/types/di-container-types";
 import type { TypesForValidator } from "@/types/validator-types";
-import { TypeNames } from "@/types/validator-types";
+import { ValidatorTypes } from "@/types/validator-types";
+import type { LoginData } from "@/types/login-types";
 
 export class Validator implements Injectable {
   public name = ServiceName.VALIDATOR;
 
   private privateTypes = {
-    object: TypeNames.object,
-    string: TypeNames.string,
-    number: TypeNames.number,
-    boolean: TypeNames.boolean,
+    object: ValidatorTypes.object,
+    string: ValidatorTypes.string,
+    number: ValidatorTypes.number,
+    boolean: ValidatorTypes.boolean,
   };
 
   private typesConfig = {
-    [TypeNames.object]: (value: unknown): value is object =>
+    [ValidatorTypes.object]: (value: unknown): value is object =>
       this.isObject(value),
-    [TypeNames.string]: (value: unknown): value is string =>
+    [ValidatorTypes.string]: (value: unknown): value is string =>
       this.isString(value),
-    [TypeNames.number]: (value: unknown): value is number =>
+    [ValidatorTypes.number]: (value: unknown): value is number =>
       this.isNumber(value),
-    [TypeNames.positiveNumber]: (value: unknown): value is number =>
+    [ValidatorTypes.positiveNumber]: (value: unknown): value is number =>
       this.isPositiveNumber(value),
-    [TypeNames.boolean]: (value: unknown): value is boolean =>
+    [ValidatorTypes.boolean]: (value: unknown): value is boolean =>
       this.isBoolean(value),
+    [ValidatorTypes.loginData]: (value: unknown): value is LoginData =>
+      this.isLoginData(value),
   };
 
   // private static isArrayOf<T>(
@@ -34,7 +37,7 @@ export class Validator implements Injectable {
   //   return Array.isArray(value) && value.every((element) => check(element));
   // }
 
-  public validate<T extends TypeNames>(
+  public validate<T extends ValidatorTypes>(
     typeName: T,
     value: unknown
   ): value is TypesForValidator[T] {
@@ -57,7 +60,21 @@ export class Validator implements Injectable {
     return typeof value === this.privateTypes.boolean;
   }
 
+  private hasProperties<K extends string>(
+    value: unknown,
+    ...keys: K[]
+  ): value is Record<K, unknown> {
+    return this.isObject(value) && keys.every((key) => key in value);
+  }
+
   private isPositiveNumber(value: unknown): value is number {
     return this.isNumber(value) && value >= ZERO;
+  }
+
+  private isLoginData(value: unknown): value is LoginData {
+    if (!this.hasProperties(value, "login", "password")) {
+      return false;
+    }
+    return this.isString(value.login) && this.isString(value.password);
   }
 }

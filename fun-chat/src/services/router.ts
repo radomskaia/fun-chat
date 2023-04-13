@@ -10,6 +10,8 @@ import { ServiceName } from "@/types/di-container-types";
 import { DIContainer } from "@/services/di-container";
 import { ActionType } from "@/types/event-emitter-types";
 import type { Route } from "@/types/router-type";
+import type { LoginService } from "@/services/login-service";
+import type { EventEmitter } from "@/services/event-emitter";
 
 export class Router implements Injectable {
   public name: ServiceName = ServiceName.ROUTER;
@@ -20,10 +22,23 @@ export class Router implements Injectable {
 
   private currentPath = EMPTY_STRING;
 
+  private loginService: LoginService | null = null;
+
+  private eventEmitter: EventEmitter | null = null;
+
   constructor() {
     globalThis.addEventListener("hashchange", () => {
       this.routerChange();
     });
+  }
+
+  public init(): void {
+    this.loginService = DIContainer.getInstance().getService(
+      ServiceName.LOGIN_SERVICE
+    );
+    this.eventEmitter = DIContainer.getInstance().getService(
+      ServiceName.EVENT_EMITTER
+    );
   }
 
   public setContainer(container: HTMLElement): this {
@@ -32,13 +47,24 @@ export class Router implements Injectable {
   }
 
   public addRoutes(routes: Route): void {
+    this.init();
     this.routes = routes;
     this.routerChange();
   }
 
-  public navigateTo(path: string): void {
-    this.currentPath = path;
+  public navigateTo(requestedPath: string): void {
     this.clearPage();
+    const isLogin = this.loginService?.isLoggedIn();
+
+    let path = requestedPath;
+    if (path === PAGE_PATH.LOGIN && isLogin) {
+      path = PAGE_PATH.MAIN;
+    } else if (path === PAGE_PATH.MAIN && !isLogin) {
+      path = PAGE_PATH.LOGIN;
+    }
+
+    this.currentPath = path;
+
     const Route = this.routes.get(path) ?? this.routes.get(PAGE_PATH.NOT_FOUND);
     if (!Route) {
       throw new Error(MESSAGES.ROUTE_NOT_FOUND);
@@ -47,9 +73,7 @@ export class Router implements Injectable {
     if (!this.container) {
       throw new Error(ERROR_MESSAGES.CONTAINER_NOT_FOUND);
     }
-    DIContainer.getInstance()
-      .getService(ServiceName.EVENT_EMITTER)
-      .notify({ type: ActionType.changeRoute, data: path });
+    this.eventEmitter?.notify({ type: ActionType.changeRoute, data: path });
     this.container.append(new Route().getElement());
   }
 

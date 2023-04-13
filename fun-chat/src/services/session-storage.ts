@@ -1,7 +1,10 @@
 import { LS_PREFIX } from "@/constants/constants";
 import type { Injectable } from "@/types/di-container-types";
 import { ServiceName } from "@/types/di-container-types";
-import type { TypeNames, TypesForValidator } from "@/types/validator-types";
+import type {
+  ValidatorTypes,
+  TypesForValidator,
+} from "@/types/validator-types";
 import { DIContainer } from "@/services/di-container";
 
 export class SessionStorage implements Injectable {
@@ -18,7 +21,7 @@ export class SessionStorage implements Injectable {
     globalThis.sessionStorage.setItem(storageKey, JSON.stringify(value));
   }
 
-  public load<T extends TypeNames>(
+  public load<T extends ValidatorTypes>(
     key: string,
     typeName: T
   ): TypesForValidator[T] | null {

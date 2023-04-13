@@ -1,15 +1,13 @@
 import { BaseComponent } from "@/components/base-component";
 import utilitiesStyles from "@/styles/utilities.module.css";
-// import { INPUT_NAMES } from "@/constants/input-constants";
 import { MESSAGES } from "@/constants/constants";
 import { ServiceName } from "@/types/di-container-types";
 import { DIContainer } from "@/services/di-container";
-// import { StorageKeys } from "@/types/session-storage-types";
-import { TypeNames } from "@/types/validator-types";
+import { ValidatorTypes } from "@/types/validator-types";
 import { NameInput } from "@/components/input/name-input";
 import { PasswordInput } from "@/components/input/password-input";
-import { TYPES } from "@/constants/websocket-constants";
 import { TextButton } from "@/components/buttons/text-button";
+import type { LoginData } from "@/types/login-types";
 
 export class BaseForm extends BaseComponent<"form"> {
   protected readonly nameElement;
@@ -20,13 +18,12 @@ export class BaseForm extends BaseComponent<"form"> {
     ServiceName.VALIDATOR
   );
 
-  protected websocketService = DIContainer.getInstance().getService(
-    ServiceName.WEBSOCKET
+  protected loginService = DIContainer.getInstance().getService(
+    ServiceName.LOGIN_SERVICE
   );
 
   constructor() {
     super();
-    // const storage = DIContainer.getInstance().getService(ServiceName.STORAGE);
     const labelName = this.createDOMElement({
       tagName: "label",
       textContent: "Username:",
@@ -71,35 +68,25 @@ export class BaseForm extends BaseComponent<"form"> {
     return form;
   }
 
-  protected getFormData(): {
-    user: {
-      login: string;
-      password: string;
-    };
-  } {
+  protected getFormData(): LoginData {
     const formData = new FormData(this.element);
     const login = formData.get("name");
     const password = formData.get("password");
     if (
-      !this.validator.validate(TypeNames.string, login) ||
-      !this.validator.validate(TypeNames.string, password)
+      !this.validator.validate(ValidatorTypes.string, login) ||
+      !this.validator.validate(ValidatorTypes.string, password)
     ) {
       throw new TypeError(MESSAGES.INVALID_DATA);
     }
     return {
-      user: {
-        login,
-        password,
-      },
+      login,
+      password,
     };
   }
 
   protected formHandler(event: SubmitEvent): void {
     event.preventDefault();
     const data = this.getFormData();
-    this.websocketService.requestToServer(TYPES.LOGIN, data, {
-      action: () => console.info("LOGIN"),
-      error: (error: string) => console.info(error),
-    });
+    this.loginService.login(data);
   }
 }
