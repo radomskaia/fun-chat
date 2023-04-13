@@ -1,15 +1,15 @@
 import { BaseComponent } from "@/components/base-component";
 import { EMPTY_STRING } from "@/constants/constants";
+import styles from "@/components/input/input.module.css";
 
-export class BaseInput extends BaseComponent<"input"> {
-  private defaultValue = EMPTY_STRING;
-
-  constructor(value?: string) {
-    super();
-    if (value) {
-      this.element.value = value;
-    }
+export abstract class BaseInput extends BaseComponent<
+  "input",
+  {
+    label: string;
+    placeholder: string;
   }
+> {
+  private defaultValue = EMPTY_STRING;
 
   public get value(): string {
     return this.element.value;
@@ -31,9 +31,16 @@ export class BaseInput extends BaseComponent<"input"> {
     this.element.disabled = !this.element.disabled;
   }
 
-  protected createElement(): HTMLInputElement {
-    return this.createDOMElement({
+  protected createElement(options: {
+    label: string;
+    placeholder: string;
+  }): HTMLInputElement {
+    const input = this.createDOMElement({
       tagName: "input",
+      classList: [styles.input],
     });
+    input.name = options.label;
+    input.placeholder = options.placeholder;
+    return input;
   }
 }

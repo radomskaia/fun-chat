@@ -7,9 +7,9 @@ import {
 } from "@/constants/constants";
 import type { Injectable } from "@/types/di-container-types";
 import { ServiceName } from "@/types/di-container-types";
-import type { Route } from "@/types/router-type";
 import { DIContainer } from "@/services/di-container";
 import { ActionType } from "@/types/event-emitter-types";
+import type { Route } from "@/types/router-type";
 
 export class Router implements Injectable {
   public name: ServiceName = ServiceName.ROUTER;
@@ -62,7 +62,7 @@ export class Router implements Injectable {
 
   private routerChange(): void {
     const hash: string =
-      globalThis.location.hash.slice(SYMBOLS.HASH.length) || PAGE_PATH.HOME;
+      globalThis.location.hash.slice(SYMBOLS.HASH.length) || PAGE_PATH.LOGIN;
     if (hash === this.currentPath) {
       return;
     }
