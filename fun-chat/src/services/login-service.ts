@@ -40,13 +40,18 @@ export class LoginService implements Injectable {
     return this.isLogin;
   }
 
-  public login(loginData: LoginData): void {
+  public login(loginData?: LoginData): void {
+    if (!loginData && !this.loginData) {
+      return;
+    }
     const data = {
-      user: loginData,
+      user: loginData || this.loginData,
     };
     this.websocketService.requestToServer(ResponseTypes.LOGIN, data, {
       action: () => {
-        this.setLoginData(loginData);
+        if (loginData) {
+          this.setLoginData(loginData);
+        }
         this.router.navigateTo(PAGE_PATH.MAIN);
         console.info("LOGIN");
       },
@@ -60,12 +65,12 @@ export class LoginService implements Injectable {
     };
     this.websocketService.requestToServer(ResponseTypes.LOGOUT, data, {
       action: () => {
-        this.clearLoginData();
-        this.router.navigateTo(PAGE_PATH.LOGIN);
         console.info("LOGOUT");
       },
       error: (error: string) => console.info(error),
     });
+    this.clearLoginData();
+    this.router.navigateTo(PAGE_PATH.LOGIN);
   }
 
   public saveLoginData(): void {
@@ -74,6 +79,8 @@ export class LoginService implements Injectable {
         ...this.loginData,
         isLogin: this.isLogin,
       });
+    } else {
+      this.storageService.remove("loginData");
     }
   }
 
