@@ -1,6 +1,5 @@
 import { SVG_CONFIG } from "@/constants/buttons-constants";
 import type { Action, ActionType, Observer } from "@/types/event-emitter-types";
-import type { Callback } from "@/types/button-types";
 import { DIContainer } from "@/services/di-container";
 import { ServiceName } from "@/types/di-container-types";
 import type {
@@ -11,6 +10,7 @@ import type {
   CreateSVG,
 } from "@/types/base-component-types";
 import { ERROR_MESSAGES } from "@/constants/constants";
+import type { Callback } from "@/types";
 
 export abstract class BaseComponent<
   T extends keyof HTMLElementTagNameMap,

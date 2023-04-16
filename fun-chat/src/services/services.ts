@@ -5,7 +5,7 @@ import { EventEmitter } from "@/services/event-emitter";
 import { SessionStorage } from "@/services/session-storage";
 import { Validator } from "@/services/validator";
 import { WebSocketService } from "@/services/websocket-service";
-import { LoginService } from "@/services/login-service";
+import { UserService } from "@/services/user-service";
 
 export function registerServices(): void {
   const diContainer = DIContainer.getInstance();
@@ -14,5 +14,5 @@ export function registerServices(): void {
   diContainer.register(ServiceName.STORAGE, SessionStorage);
   diContainer.register(ServiceName.VALIDATOR, Validator);
   diContainer.register(ServiceName.WEBSOCKET, WebSocketService);
-  diContainer.register(ServiceName.LOGIN_SERVICE, LoginService);
+  diContainer.register(ServiceName.USER_SERVICE, UserService);
 }

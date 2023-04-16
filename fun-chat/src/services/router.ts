@@ -10,8 +10,8 @@ import { ServiceName } from "@/types/di-container-types";
 import { DIContainer } from "@/services/di-container";
 import { ActionType } from "@/types/event-emitter-types";
 import type { Route } from "@/types/router-type";
-import type { LoginService } from "@/services/login-service";
-import type { EventEmitter } from "@/services/event-emitter";
+import { StoreController } from "@/Store/store-controller";
+import { StoreTypes } from "@/Store/store-types";
 
 export class Router implements Injectable {
   public name: ServiceName = ServiceName.ROUTER;
@@ -22,20 +22,12 @@ export class Router implements Injectable {
 
   private currentPath = EMPTY_STRING;
 
-  private loginService: LoginService | null = null;
-
-  private eventEmitter: EventEmitter | null = null;
+  private eventEmitter;
 
   constructor() {
     globalThis.addEventListener("hashchange", () => {
       this.routerChange();
     });
-  }
-
-  public init(): void {
-    this.loginService = DIContainer.getInstance().getService(
-      ServiceName.LOGIN_SERVICE
-    );
     this.eventEmitter = DIContainer.getInstance().getService(
       ServiceName.EVENT_EMITTER
     );
@@ -47,14 +39,13 @@ export class Router implements Injectable {
   }
 
   public addRoutes(routes: Route): void {
-    this.init();
     this.routes = routes;
     this.routerChange();
   }
 
   public navigateTo(requestedPath: string): void {
     this.clearPage();
-    const isLogin = this.loginService?.isLoggedIn();
+    const isLogin = StoreController.getInstance().getState(StoreTypes.USER);
 
     let path = requestedPath;
     if (path === PAGE_PATH.LOGIN && isLogin) {
@@ -73,7 +64,7 @@ export class Router implements Injectable {
     if (!this.container) {
       throw new Error(ERROR_MESSAGES.CONTAINER_NOT_FOUND);
     }
-    this.eventEmitter?.notify({ type: ActionType.changeRoute, data: path });
+    this.eventEmitter.notify({ type: ActionType.changeRoute, data: path });
     this.container.append(new Route().getElement());
   }
 
