@@ -1,10 +1,10 @@
 import { LoginPageView } from "@/pages/login/login-page-view";
 import { DIContainer } from "@/services/di-container";
 import { ServiceName } from "@/types/di-container-types";
-import type { Page } from "@/types/router-type";
+import type { Component } from "@/types/router-type";
 import { ValidatorTypes } from "@/types/validator-types";
 
-export class LoginPage implements Page {
+export class LoginPage implements Component {
   private view: LoginPageView;
 
   private userService = DIContainer.getInstance().getService(

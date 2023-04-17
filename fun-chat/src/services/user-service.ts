@@ -6,8 +6,10 @@ import { ResponseTypes } from "@/types/websocket-types";
 import { PAGE_PATH } from "@/constants/constants";
 import { StoreController } from "@/Store/store-controller";
 import { StoreTypes } from "@/Store/store-types";
+import type { Observer } from "@/types/event-emitter-types";
+import { ActionType } from "@/types/event-emitter-types";
 
-export class UserService implements Injectable {
+export class UserService implements Injectable, Observer {
   public name = ServiceName.USER_SERVICE;
 
   private websocketService = DIContainer.getInstance().getService(
@@ -18,8 +20,17 @@ export class UserService implements Injectable {
 
   private router = DIContainer.getInstance().getService(ServiceName.ROUTER);
 
-  public login(authData?: AuthData): void {
+  constructor() {
+    DIContainer.getInstance()
+      .getService(ServiceName.EVENT_EMITTER)
+      .subscribe(ActionType.openSocket, this);
+  }
+
+  public login(authDataArgument?: AuthData | null): void {
+    const authData =
+      authDataArgument || this.storeController.getState(StoreTypes.USER);
     if (!authData) {
+      this.router.navigateTo(PAGE_PATH.LOGIN);
       return;
     }
     const data = {
@@ -31,7 +42,6 @@ export class UserService implements Injectable {
           this.storeController.dispatch(StoreTypes.USER, authData);
         }
         this.router.navigateTo(PAGE_PATH.MAIN);
-        console.info("LOGIN");
       },
       error: (error: string) => console.info(error),
     });
@@ -42,13 +52,12 @@ export class UserService implements Injectable {
     const data = {
       user: authData,
     };
-    this.websocketService.requestToServer(ResponseTypes.LOGOUT, data, {
-      action: () => {
-        console.info("LOGOUT");
-      },
-      error: (error: string) => console.info(error),
-    });
+    this.websocketService.requestToServer(ResponseTypes.LOGOUT, data);
     this.storeController.dispatch(StoreTypes.USER, null);
     this.router.navigateTo(PAGE_PATH.LOGIN);
+  }
+
+  public update(): void {
+    this.login();
   }
 }

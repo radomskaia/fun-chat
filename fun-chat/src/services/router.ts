@@ -44,6 +44,10 @@ export class Router implements Injectable {
   }
 
   public navigateTo(requestedPath: string): void {
+    if (requestedPath === this.currentPath) {
+      return;
+    }
+
     this.clearPage();
     const isLogin = StoreController.getInstance().getState(StoreTypes.USER);
 
@@ -78,9 +82,6 @@ export class Router implements Injectable {
   private routerChange(): void {
     const hash: string =
       globalThis.location.hash.slice(SYMBOLS.HASH.length) || PAGE_PATH.LOGIN;
-    if (hash === this.currentPath) {
-      return;
-    }
     this.navigateTo(hash);
   }
 }

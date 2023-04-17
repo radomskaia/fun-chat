@@ -3,6 +3,7 @@ import { ServiceName } from "@/types/di-container-types";
 import { API_URL, RECONNECT_INTERVAL } from "@/constants/websocket-constants";
 import { ResponseTypes } from "@/types/websocket-types";
 import { DIContainer } from "@/services/di-container";
+import { ActionType } from "@/types/event-emitter-types";
 
 export class WebSocketService implements Injectable {
   public name = ServiceName.WEBSOCKET;
@@ -14,29 +15,27 @@ export class WebSocketService implements Injectable {
     { error?: (error: string) => void; action: (data?: unknown) => void }
   >();
 
+  private diContainer = DIContainer.getInstance();
+
   private url = API_URL;
 
   constructor() {
     this.socket = new WebSocket(this.url);
     this.connect();
-    this.requestFromServer(ResponseTypes.EXTERNAL_LOGIN, {
-      action: () => console.info("EXTERNAL_LOGIN"),
-    });
-    this.requestFromServer(ResponseTypes.EXTERNAL_LOGOUT, {
-      action: () => console.info("EXTERNAL_LOGOUT"),
-    });
   }
 
   public requestToServer(
     type: ResponseTypes,
     payload: unknown,
-    action: {
+    action?: {
       error: (error: string) => void;
       action: (data?: unknown) => void;
     }
   ): void {
     const id = globalThis.crypto.randomUUID();
-    this.responseActions.set(id, action);
+    if (action) {
+      this.responseActions.set(id, action);
+    }
     this.send(id, type, payload);
   }
 
@@ -55,10 +54,13 @@ export class WebSocketService implements Injectable {
     }
 
     this.socket.addEventListener("open", () => {
-      DIContainer.getInstance().getService(ServiceName.USER_SERVICE).login();
+      this.diContainer
+        .getService(ServiceName.EVENT_EMITTER)
+        .notify({ type: ActionType.openSocket });
     });
 
     this.socket.addEventListener("close", () => {
+      console.info("disconnected");
       setTimeout(() => {
         this.connect();
       }, RECONNECT_INTERVAL);
@@ -70,6 +72,9 @@ export class WebSocketService implements Injectable {
   }
 
   private send(id: string, type: ResponseTypes, payload: unknown): void {
+    if (this.socket.readyState !== WebSocket.OPEN) {
+      return;
+    }
     const data = {
       id,
       type,
@@ -85,7 +90,7 @@ export class WebSocketService implements Injectable {
     if (data.type === ResponseTypes.ERROR && action?.error) {
       action.error(data.payload.error);
     } else {
-      action?.action(data.payload.data);
+      action?.action(data.payload);
     }
   }
 }
