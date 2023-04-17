@@ -1,7 +1,11 @@
 import { SVG_CONFIG } from "@/constants/buttons-constants";
-import type { Action, ActionType, Observer } from "@/types/event-emitter-types";
-import { DIContainer } from "@/services/di-container";
-import { ServiceName } from "@/types/di-container-types";
+import type {
+  Action,
+  ActionType,
+  Observer,
+} from "@/services/event-emitter/event-emitter-types";
+import { DIContainer } from "@/services/di-container/di-container";
+import { ServiceName } from "@/services/di-container/di-container-types";
 import type {
   AddAttributes,
   AddClassList,

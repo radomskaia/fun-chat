@@ -5,11 +5,11 @@ import {
   PAGE_PATH,
   SYMBOLS,
 } from "@/constants/constants";
-import type { Injectable } from "@/types/di-container-types";
-import { ServiceName } from "@/types/di-container-types";
-import { DIContainer } from "@/services/di-container";
-import { ActionType } from "@/types/event-emitter-types";
-import type { Route } from "@/types/router-type";
+import type { Injectable } from "@/services/di-container/di-container-types";
+import { ServiceName } from "@/services/di-container/di-container-types";
+import { DIContainer } from "@/services/di-container/di-container";
+import { ActionType } from "@/services/event-emitter/event-emitter-types";
+import type { Route } from "@/services/router/router-type";
 import { StoreController } from "@/Store/store-controller";
 import { StoreTypes } from "@/Store/store-types";
 

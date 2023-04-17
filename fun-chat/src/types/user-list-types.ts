@@ -1,4 +1,4 @@
-import type { ResponseTypes } from "@/types/websocket-types";
+import type { ResponseTypes } from "@/services/websocket/websocket-types";
 
 export interface User {
   login: string;

@@ -2,7 +2,7 @@ import { BaseComponent } from "@/components/base-component";
 import { TextButton } from "@/components/buttons/text-button";
 import type { Callback } from "@/types";
 import utilitiesStyles from "@/styles/utilities.module.css";
-import { UserBlock } from "@/components/user-list/user-block";
+import { UserBlock } from "@/components/user-block/user-block";
 
 export class MainPageView extends BaseComponent<"div"> {
   private userBlock;

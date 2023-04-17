@@ -1,6 +1,9 @@
-import type { AuthData } from "@/types/login-types";
+import type { AuthData } from "@/services/auth-service/auth-types";
 import type { User } from "@/types/user-list-types";
-import type { UserPayload, UsersPayload } from "@/types/websocket-types";
+import type {
+  UserPayload,
+  UsersPayload,
+} from "@/services/websocket/websocket-types";
 
 export enum ValidatorTypes {
   object = "object",

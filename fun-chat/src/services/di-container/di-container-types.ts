@@ -1,9 +1,9 @@
-import type { SessionStorage } from "@/services/session-storage";
-import type { Router } from "@/services/router";
-import type { EventEmitter } from "@/services/event-emitter";
-import type { Validator } from "@/services/validator";
-import type { WebSocketService } from "@/services/websocket-service";
-import type { UserService } from "@/services/user-service";
+import type { SessionStorage } from "@/services/session-storage/session-storage";
+import type { Router } from "@/services/router/router";
+import type { EventEmitter } from "@/services/event-emitter/event-emitter";
+import type { Validator } from "@/services/validator/validator";
+import type { WebSocketService } from "@/services/websocket/websocket-service";
+import type { AuthService } from "@/services/auth-service/auth-service";
 
 export interface Injectable {
   name: ServiceName;
@@ -24,5 +24,5 @@ export interface ServiceMap {
   [ServiceName.STORAGE]: SessionStorage;
   [ServiceName.VALIDATOR]: Validator;
   [ServiceName.WEBSOCKET]: WebSocketService;
-  [ServiceName.USER_SERVICE]: UserService;
+  [ServiceName.USER_SERVICE]: AuthService;
 }

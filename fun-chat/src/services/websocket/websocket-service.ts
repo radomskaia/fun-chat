@@ -1,9 +1,12 @@
-import type { Injectable } from "@/types/di-container-types";
-import { ServiceName } from "@/types/di-container-types";
-import { API_URL, RECONNECT_INTERVAL } from "@/constants/websocket-constants";
-import { ResponseTypes } from "@/types/websocket-types";
-import { DIContainer } from "@/services/di-container";
-import { ActionType } from "@/types/event-emitter-types";
+import type { Injectable } from "@/services/di-container/di-container-types";
+import { ServiceName } from "@/services/di-container/di-container-types";
+import {
+  API_URL,
+  RECONNECT_INTERVAL,
+} from "@/services/websocket/websocket-constants";
+import { ResponseTypes } from "@/services/websocket/websocket-types";
+import { DIContainer } from "@/services/di-container/di-container";
+import { ActionType } from "@/services/event-emitter/event-emitter-types";
 
 export class WebSocketService implements Injectable {
   public name = ServiceName.WEBSOCKET;

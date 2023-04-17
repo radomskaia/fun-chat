@@ -1,11 +1,11 @@
-import { DIContainer } from "@/services/di-container";
-import { ServiceName } from "@/types/di-container-types";
-import { Router } from "@/services/router";
-import { EventEmitter } from "@/services/event-emitter";
-import { SessionStorage } from "@/services/session-storage";
-import { Validator } from "@/services/validator";
-import { WebSocketService } from "@/services/websocket-service";
-import { UserService } from "@/services/user-service";
+import { DIContainer } from "@/services/di-container/di-container";
+import { ServiceName } from "@/services/di-container/di-container-types";
+import { Router } from "@/services/router/router";
+import { EventEmitter } from "@/services/event-emitter/event-emitter";
+import { SessionStorage } from "@/services/session-storage/session-storage";
+import { Validator } from "@/services/validator/validator";
+import { WebSocketService } from "@/services/websocket/websocket-service";
+import { AuthService } from "@/services/auth-service/auth-service";
 
 export function registerServices(): void {
   const diContainer = DIContainer.getInstance();
@@ -14,5 +14,5 @@ export function registerServices(): void {
   diContainer.register(ServiceName.STORAGE, SessionStorage);
   diContainer.register(ServiceName.VALIDATOR, Validator);
   diContainer.register(ServiceName.WEBSOCKET, WebSocketService);
-  diContainer.register(ServiceName.USER_SERVICE, UserService);
+  diContainer.register(ServiceName.USER_SERVICE, AuthService);
 }

@@ -1,15 +1,15 @@
-import type { Injectable } from "@/types/di-container-types";
-import { ServiceName } from "@/types/di-container-types";
-import type { AuthData } from "@/types/login-types";
-import { DIContainer } from "@/services/di-container";
-import { ResponseTypes } from "@/types/websocket-types";
+import type { Injectable } from "@/services/di-container/di-container-types";
+import { ServiceName } from "@/services/di-container/di-container-types";
+import type { AuthData } from "@/services/auth-service/auth-types";
+import { DIContainer } from "@/services/di-container/di-container";
+import { ResponseTypes } from "@/services/websocket/websocket-types";
 import { PAGE_PATH } from "@/constants/constants";
 import { StoreController } from "@/Store/store-controller";
 import { StoreTypes } from "@/Store/store-types";
-import type { Observer } from "@/types/event-emitter-types";
-import { ActionType } from "@/types/event-emitter-types";
+import type { Observer } from "@/services/event-emitter/event-emitter-types";
+import { ActionType } from "@/services/event-emitter/event-emitter-types";
 
-export class UserService implements Injectable, Observer {
+export class AuthService implements Injectable, Observer {
   public name = ServiceName.USER_SERVICE;
 
   private websocketService = DIContainer.getInstance().getService(

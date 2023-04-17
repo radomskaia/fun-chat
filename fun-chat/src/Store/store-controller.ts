@@ -2,9 +2,9 @@ import { Store } from "@/Store/store";
 import { StoreObserver } from "@/Store/store-observer";
 import type { State, StoreCallback } from "@/Store/store-types";
 import { StoreTypes } from "@/Store/store-types";
-import { DIContainer } from "@/services/di-container";
-import { ServiceName } from "@/types/di-container-types";
-import { ValidatorTypes } from "@/types/validator-types";
+import { DIContainer } from "@/services/di-container/di-container";
+import { ServiceName } from "@/services/di-container/di-container-types";
+import { ValidatorTypes } from "@/services/validator/validator-types";
 
 export class StoreController {
   private static instance: StoreController;

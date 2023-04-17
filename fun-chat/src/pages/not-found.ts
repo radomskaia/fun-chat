@@ -3,8 +3,8 @@ import utilitiesStyles from "@/styles/utilities.module.css";
 import { TextButton } from "@/components/buttons/text-button";
 import { MESSAGES, PAGE_PATH } from "@/constants/constants";
 import { BUTTON_TEXT } from "@/constants/buttons-constants";
-import { ServiceName } from "@/types/di-container-types";
-import { DIContainer } from "@/services/di-container";
+import { ServiceName } from "@/services/di-container/di-container-types";
+import { DIContainer } from "@/services/di-container/di-container";
 
 export class NotFound extends BaseComponent<"div"> {
   private homeButton: TextButton;

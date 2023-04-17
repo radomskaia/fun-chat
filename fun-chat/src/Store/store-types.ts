@@ -1,4 +1,4 @@
-import type { AuthData } from "@/types/login-types";
+import type { AuthData } from "@/services/auth-service/auth-types";
 
 export enum StoreTypes {
   USER = "user",

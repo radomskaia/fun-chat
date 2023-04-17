@@ -1,11 +1,14 @@
 import { ZERO } from "@/constants/constants";
-import type { Injectable } from "@/types/di-container-types";
-import { ServiceName } from "@/types/di-container-types";
-import type { TypesForValidator } from "@/types/validator-types";
-import { ValidatorTypes } from "@/types/validator-types";
-import type { AuthData } from "@/types/login-types";
+import type { Injectable } from "@/services/di-container/di-container-types";
+import { ServiceName } from "@/services/di-container/di-container-types";
+import type { TypesForValidator } from "@/services/validator/validator-types";
+import { ValidatorTypes } from "@/services/validator/validator-types";
+import type { AuthData } from "@/services/auth-service/auth-types";
 import type { User } from "@/types/user-list-types";
-import type { UserPayload, UsersPayload } from "@/types/websocket-types";
+import type {
+  UserPayload,
+  UsersPayload,
+} from "@/services/websocket/websocket-types";
 
 export class Validator implements Injectable {
   public name = ServiceName.VALIDATOR;

@@ -1,6 +1,10 @@
-import type { Action, ActionType, Observer } from "@/types/event-emitter-types";
-import type { Injectable } from "@/types/di-container-types";
-import { ServiceName } from "@/types/di-container-types";
+import type {
+  Action,
+  ActionType,
+  Observer,
+} from "@/services/event-emitter/event-emitter-types";
+import type { Injectable } from "@/services/di-container/di-container-types";
+import { ServiceName } from "@/services/di-container/di-container-types";
 
 export class EventEmitter implements Injectable {
   public name = ServiceName.EVENT_EMITTER;

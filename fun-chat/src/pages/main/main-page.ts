@@ -1,11 +1,11 @@
 import { MainPageView } from "@/pages/main/main-page-view";
-import { ServiceName } from "@/types/di-container-types";
-import type { Component } from "@/types/router-type";
-import { DIContainer } from "@/services/di-container";
+import { ServiceName } from "@/services/di-container/di-container-types";
+import type { Component } from "@/services/router/router-type";
+import { DIContainer } from "@/services/di-container/di-container";
 import { StoreController } from "@/Store/store-controller";
 import { StoreTypes } from "@/Store/store-types";
-import type { Observer } from "@/types/event-emitter-types";
-import { ActionType } from "@/types/event-emitter-types";
+import type { Observer } from "@/services/event-emitter/event-emitter-types";
+import { ActionType } from "@/services/event-emitter/event-emitter-types";
 
 export class MainPage implements Component, Observer {
   private readonly view;

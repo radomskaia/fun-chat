@@ -1,10 +1,10 @@
-import type { Component } from "@/types/router-type";
-import { UserBlockView } from "@/components/user-list/user-block-view";
-import { ServiceName } from "@/types/di-container-types";
-import { DIContainer } from "@/services/di-container";
-import { ValidatorTypes } from "@/types/validator-types";
+import type { Component } from "@/services/router/router-type";
+import { UserBlockView } from "@/components/user-block/user-block-view";
+import { ServiceName } from "@/services/di-container/di-container-types";
+import { DIContainer } from "@/services/di-container/di-container";
+import { ValidatorTypes } from "@/services/validator/validator-types";
 import type { User, UserState } from "@/types/user-list-types";
-import { ResponseTypes } from "@/types/websocket-types";
+import { ResponseTypes } from "@/services/websocket/websocket-types";
 import { debounce } from "@/utilities/utilities";
 import { DELAY_TIME } from "@/constants/constants";
 

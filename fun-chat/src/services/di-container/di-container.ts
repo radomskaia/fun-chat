@@ -2,7 +2,7 @@ import type {
   Injectable,
   ServiceMap,
   ServiceName,
-} from "@/types/di-container-types";
+} from "@/services/di-container/di-container-types";
 import { ERROR_MESSAGES } from "@/constants/constants";
 
 export class DIContainer {

@@ -1,4 +1,4 @@
-import type { Component } from "@/types/router-type";
+import type { Component } from "@/services/router/router-type";
 import { UserListView } from "@/components/user-list/user-list-view";
 import type { User } from "@/types/user-list-types";
 

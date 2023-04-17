@@ -1,8 +1,8 @@
 import { LoginPageView } from "@/pages/login/login-page-view";
-import { DIContainer } from "@/services/di-container";
-import { ServiceName } from "@/types/di-container-types";
-import type { Component } from "@/types/router-type";
-import { ValidatorTypes } from "@/types/validator-types";
+import { DIContainer } from "@/services/di-container/di-container";
+import { ServiceName } from "@/services/di-container/di-container-types";
+import type { Component } from "@/services/router/router-type";
+import { ValidatorTypes } from "@/services/validator/validator-types";
 
 export class LoginPage implements Component {
   private view: LoginPageView;

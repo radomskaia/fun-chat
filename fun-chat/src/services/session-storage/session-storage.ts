@@ -1,11 +1,11 @@
 import { LS_PREFIX } from "@/constants/constants";
-import type { Injectable } from "@/types/di-container-types";
-import { ServiceName } from "@/types/di-container-types";
+import type { Injectable } from "@/services/di-container/di-container-types";
+import { ServiceName } from "@/services/di-container/di-container-types";
 import type {
   ValidatorTypes,
   TypesForValidator,
-} from "@/types/validator-types";
-import { DIContainer } from "@/services/di-container";
+} from "@/services/validator/validator-types";
+import { DIContainer } from "@/services/di-container/di-container";
 
 export class SessionStorage implements Injectable {
   public name = ServiceName.STORAGE;
