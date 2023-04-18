@@ -2,7 +2,7 @@ import { MainPageView } from "@/pages/main/main-page-view";
 import { ServiceName } from "@/services/di-container/di-container-types";
 import type { Component } from "@/services/router/router-type";
 import { DIContainer } from "@/services/di-container/di-container";
-import { GlobalStoreTypes } from "@/Store/global-store/global-store-types";
+import { GlobalStoreKeys } from "@/Store/global-store/global-store-types";
 import type { Observer } from "@/services/event-emitter/event-emitter-types";
 import { ActionType } from "@/services/event-emitter/event-emitter-types";
 import { GlobalStore } from "@/Store/global-store/global-store";
@@ -17,7 +17,7 @@ export class MainPage implements Component, Observer {
   private store = GlobalStore.getInstance();
 
   constructor() {
-    const user = this.store.getState(GlobalStoreTypes.USER);
+    const user = this.store.getState(GlobalStoreKeys.USER);
     if (!user) {
       this.userService.logout();
       throw new Error("User is not logged in");
@@ -29,7 +29,7 @@ export class MainPage implements Component, Observer {
   }
 
   public update(): void {
-    const login = this.store.getState(GlobalStoreTypes.USER)?.login;
+    const login = this.store.getState(GlobalStoreKeys.USER)?.login;
     if (!login) {
       return;
     }
