@@ -4,10 +4,10 @@ import type { AuthData } from "@/services/auth-service/auth-types";
 import { DIContainer } from "@/services/di-container/di-container";
 import { ResponseTypes } from "@/services/websocket/websocket-types";
 import { PAGE_PATH } from "@/constants/constants";
-import { StoreController } from "@/Store/store-controller";
-import { StoreTypes } from "@/Store/store-types";
+import { GlobalStoreTypes } from "@/Store/global-store/global-store-types";
 import type { Observer } from "@/services/event-emitter/event-emitter-types";
 import { ActionType } from "@/services/event-emitter/event-emitter-types";
+import { GlobalStore } from "@/Store/global-store/global-store";
 
 export class AuthService implements Injectable, Observer {
   public name = ServiceName.USER_SERVICE;
@@ -16,7 +16,7 @@ export class AuthService implements Injectable, Observer {
     ServiceName.WEBSOCKET
   );
 
-  private storeController = StoreController.getInstance();
+  private storeController = GlobalStore.getInstance();
 
   private router = DIContainer.getInstance().getService(ServiceName.ROUTER);
 
@@ -28,7 +28,7 @@ export class AuthService implements Injectable, Observer {
 
   public login(authDataArgument?: AuthData | null): void {
     const authData =
-      authDataArgument || this.storeController.getState(StoreTypes.USER);
+      authDataArgument || this.storeController.getState(GlobalStoreTypes.USER);
     if (!authData) {
       this.router.navigateTo(PAGE_PATH.LOGIN);
       return;
@@ -39,7 +39,7 @@ export class AuthService implements Injectable, Observer {
     this.websocketService.requestToServer(ResponseTypes.LOGIN, data, {
       action: () => {
         if (authData) {
-          this.storeController.dispatch(StoreTypes.USER, authData);
+          this.storeController.dispatch(GlobalStoreTypes.USER, authData);
         }
         this.router.navigateTo(PAGE_PATH.MAIN);
       },
@@ -48,12 +48,12 @@ export class AuthService implements Injectable, Observer {
   }
 
   public logout(): void {
-    const authData = this.storeController.getState(StoreTypes.USER);
+    const authData = this.storeController.getState(GlobalStoreTypes.USER);
     const data = {
       user: authData,
     };
     this.websocketService.requestToServer(ResponseTypes.LOGOUT, data);
-    this.storeController.dispatch(StoreTypes.USER, null);
+    this.storeController.dispatch(GlobalStoreTypes.USER, null);
     this.router.navigateTo(PAGE_PATH.LOGIN);
   }
 

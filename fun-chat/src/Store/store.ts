@@ -1,38 +1,22 @@
-import type { State, StoreCallback, StoreTypes } from "@/Store/store-types";
+import type { StoreCallback } from "@/Store/store-types";
 
-export class Store {
-  public static instance: Store;
+export class Store<S> {
+  private state: S;
 
-  private state: State | null;
+  private listeners: StoreCallback<S>[] = [];
 
-  private listeners: StoreCallback[] = [];
-
-  private constructor() {
-    this.state = null;
-  }
-
-  public static getInstance(): Store {
-    if (!Store.instance) {
-      Store.instance = new Store();
-    }
-    return Store.instance;
-  }
-
-  public init(initialValue: State): void {
-    if (this.state) {
-      return;
-    }
+  public constructor(initialValue: S) {
     this.state = structuredClone(initialValue);
   }
 
-  public getState(): State {
+  public getState(): S {
     if (!this.state) {
       throw new Error("Store is not initialized");
     }
     return structuredClone(this.state);
   }
 
-  public dispatch<A extends StoreTypes>(type: A, payload: State[A]): void {
+  public dispatch<A extends keyof S>(type: A, payload: S[A]): void {
     if (!this.state) {
       throw new Error("Store is not initialized");
     }
@@ -49,7 +33,7 @@ export class Store {
     });
   }
 
-  public subscribe(listener: StoreCallback): () => void {
+  public subscribe(listener: StoreCallback<S>): () => void {
     this.listeners.push(listener);
     return () => {
       this.listeners = this.listeners.filter(

@@ -10,8 +10,8 @@ import { ServiceName } from "@/services/di-container/di-container-types";
 import { DIContainer } from "@/services/di-container/di-container";
 import { ActionType } from "@/services/event-emitter/event-emitter-types";
 import type { Route } from "@/services/router/router-type";
-import { StoreController } from "@/Store/store-controller";
-import { StoreTypes } from "@/Store/store-types";
+import { GlobalStoreTypes } from "@/Store/global-store/global-store-types";
+import { GlobalStore } from "@/Store/global-store/global-store";
 
 export class Router implements Injectable {
   public name: ServiceName = ServiceName.ROUTER;
@@ -49,7 +49,7 @@ export class Router implements Injectable {
     }
 
     this.clearPage();
-    const isLogin = StoreController.getInstance().getState(StoreTypes.USER);
+    const isLogin = GlobalStore.getInstance().getState(GlobalStoreTypes.USER);
 
     let path = requestedPath;
     if (path === PAGE_PATH.LOGIN && isLogin) {

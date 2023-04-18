@@ -1,7 +1,7 @@
 import { BaseComponent } from "@/components/base-component.js";
 import type { User } from "@/types/user-list-types";
-import { StoreController } from "@/Store/store-controller";
-import { StoreTypes } from "@/Store/store-types";
+import { GlobalStoreTypes } from "@/Store/global-store/global-store-types";
+import { GlobalStore } from "@/Store/global-store/global-store";
 
 export class UserListView extends BaseComponent<"ul"> {
   public constructor() {
@@ -10,8 +10,8 @@ export class UserListView extends BaseComponent<"ul"> {
 
   public addUsers(userList: User[]): Map<string, HTMLLIElement> {
     const usersMap = new Map<string, HTMLLIElement>();
-    const currentUser = StoreController.getInstance().getState(
-      StoreTypes.USER
+    const currentUser = GlobalStore.getInstance().getState(
+      GlobalStoreTypes.USER
     )?.login;
     userList
       .filter((user) => user.login !== currentUser)
