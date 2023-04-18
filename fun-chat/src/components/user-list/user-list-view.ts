@@ -2,8 +2,15 @@ import { BaseComponent } from "@/components/base-component.js";
 import type { User } from "@/types/user-list-types";
 import { GlobalStoreKeys } from "@/Store/global-store/global-store-types";
 import { GlobalStore } from "@/Store/global-store/global-store";
+import { DIContainer } from "@/services/di-container/di-container";
+import { ServiceName } from "@/services/di-container/di-container-types";
+import { UserItem } from "@/components/user-item/user-item";
 
 export class UserListView extends BaseComponent<"ul"> {
+  private messageService = DIContainer.getInstance().getService(
+    ServiceName.MESSAGE_SERVICE
+  );
+
   public constructor() {
     super();
   }
@@ -16,17 +23,15 @@ export class UserListView extends BaseComponent<"ul"> {
     userList
       .filter((user) => user.login !== currentUser)
       .forEach((user) => {
-        const [key, value] = this.addUser(user);
-        usersMap.set(key, value);
+        const [id, value] = this.addUser(user);
+        this.messageService.setNewMessagesCount(id);
+        usersMap.set(id, value);
       });
     return usersMap;
   }
 
   public addUser(user: User): [string, HTMLLIElement] {
-    const li = this.createDOMElement({
-      tagName: "li",
-      textContent: user.login,
-    });
+    const li = new UserItem(user.login).getElement();
     this.appendElement(li);
     return [user.login, li];
   }

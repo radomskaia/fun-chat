@@ -3,7 +3,7 @@ import { UserListView } from "@/components/user-list/user-list-view";
 import type { User } from "@/types/user-list-types";
 
 export class UserList implements Component {
-  private view: UserListView;
+  private view;
 
   constructor() {
     this.view = new UserListView();
