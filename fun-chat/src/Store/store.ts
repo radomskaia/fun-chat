@@ -1,39 +1,29 @@
 import type { StoreCallback } from "@/Store/store-types";
 
-export class Store<S> {
+export class Store<S, A extends { type: string }> {
   private state: S;
 
-  private listeners: StoreCallback<S>[] = [];
+  private readonly reducer;
 
-  public constructor(initialValue: S) {
+  private listeners: StoreCallback<S, A["type"]>[] = [];
+
+  public constructor(initialValue: S, reducer: (state: S, action: A) => S) {
     this.state = structuredClone(initialValue);
+    this.reducer = reducer;
   }
 
   public getState(): S {
-    if (!this.state) {
-      throw new Error("Store is not initialized");
-    }
     return structuredClone(this.state);
   }
 
-  public dispatch<A extends keyof S>(type: A, payload: S[A]): void {
-    if (!this.state) {
-      throw new Error("Store is not initialized");
-    }
-
-    const previousValue = this.state[type];
-    if (JSON.stringify(previousValue) === JSON.stringify(payload)) {
-      return;
-    }
-
-    const state = { ...this.state, [type]: payload };
-    this.state = state;
+  public dispatch(action: A): void {
+    this.state = this.reducer(this.state, action);
     this.listeners.forEach((listener) => {
-      listener(structuredClone(state), type);
+      listener(structuredClone(this.state), action.type);
     });
   }
 
-  public subscribe(listener: StoreCallback<S>): () => void {
+  public subscribe(listener: StoreCallback<S, A["type"]>): () => void {
     this.listeners.push(listener);
     return () => {
       this.listeners = this.listeners.filter(

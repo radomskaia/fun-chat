@@ -39,7 +39,10 @@ export class AuthService implements Injectable, Observer {
     this.websocketService.requestToServer(ResponseTypes.LOGIN, data, {
       action: () => {
         if (authData) {
-          this.storeController.dispatch(GlobalStoreKeys.USER, authData);
+          this.storeController.dispatch({
+            type: GlobalStoreKeys.USER,
+            payload: authData,
+          });
         }
         this.router.navigateTo(PAGE_PATH.MAIN);
       },
@@ -53,7 +56,10 @@ export class AuthService implements Injectable, Observer {
       user: authData,
     };
     this.websocketService.requestToServer(ResponseTypes.LOGOUT, data);
-    this.storeController.dispatch(GlobalStoreKeys.USER, null);
+    this.storeController.dispatch({
+      type: GlobalStoreKeys.USER,
+      payload: null,
+    });
     this.router.navigateTo(PAGE_PATH.LOGIN);
   }
 

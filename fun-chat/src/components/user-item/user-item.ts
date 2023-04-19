@@ -2,16 +2,11 @@ import type { Component } from "@/services/router/router-type.js";
 import { UserItemView } from "@/components/user-item/user-item-view";
 import { MessageCountStore } from "@/services/message-service/message-count-store";
 import { ZERO } from "@/constants/constants";
-import { ServiceName } from "@/services/di-container/di-container-types";
-import { DIContainer } from "@/services/di-container/di-container";
-import { ActionType } from "@/services/event-emitter/event-emitter-types";
+import { MessageHistoryStore } from "@/services/message-service/message-history-store";
+import { MessagesStateActions } from "@/services/message-service/message-types";
 
 export class UserItem implements Component {
   private view;
-
-  private eventEmitter = DIContainer.getInstance().getService(
-    ServiceName.EVENT_EMITTER
-  );
 
   constructor(login: string) {
     this.view = new UserItemView(login);
@@ -29,7 +24,10 @@ export class UserItem implements Component {
     }, login);
 
     this.view.getElement().addEventListener("click", () => {
-      this.eventEmitter.notify({ type: ActionType.openChat, data: login });
+      MessageHistoryStore.getInstance().dispatch({
+        type: MessagesStateActions.SET_DIALOG_ID,
+        payload: login,
+      });
     });
   }
 

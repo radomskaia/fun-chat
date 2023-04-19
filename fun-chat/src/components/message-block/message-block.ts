@@ -2,52 +2,45 @@ import type { Component } from "@/services/router/router-type";
 import { MessageBlockView } from "@/components/message-block/message-block-view";
 import { DIContainer } from "@/services/di-container/di-container";
 import { ServiceName } from "@/services/di-container/di-container-types";
-import type {
-  Action,
-  Observer,
-} from "@/services/event-emitter/event-emitter-types";
-import { ActionType } from "@/services/event-emitter/event-emitter-types";
-import { ValidatorTypes } from "@/services/validator/validator-types";
-// import { MessageHistoryStore } from "@/services/message-service/message-history-store";
-// import { MessagesStateKeys } from "@/services/message-service/message-types";
+import { MessageHistoryStore } from "@/services/message-service/message-history-store";
+import {
+  MessagesStateActions,
+  MessagesStateKeys,
+} from "@/services/message-service/message-types";
 
-export class MessageBlock implements Component, Observer {
+export class MessageBlock implements Component {
   private view;
-
-  private eventEmitter = DIContainer.getInstance().getService(
-    ServiceName.EVENT_EMITTER
-  );
 
   private messageService = DIContainer.getInstance().getService(
     ServiceName.MESSAGE_SERVICE
   );
 
-  private validator = DIContainer.getInstance().getService(
-    ServiceName.VALIDATOR
-  );
-
   constructor() {
     this.view = new MessageBlockView();
+    const historyStore = MessageHistoryStore.getInstance();
 
-    this.eventEmitter.subscribe(ActionType.openChat, this);
-    // MessageHistoryStore.getInstance().subscribe(() => {
-    //   const messages = MessageHistoryStore.getInstance().getState();
-    //   this.view.addMessages(messages[MessagesStateKeys.MESSAGES]);
-    // });
+    historyStore.subscribe((state) => {
+      if (state.dialogId) {
+        this.onOpenChat(state.dialogId);
+      }
+    }, MessagesStateActions.SET_DIALOG_ID);
+
+    historyStore.subscribe((store) => {
+      const message = store[MessagesStateKeys.MESSAGES].values().next().value;
+      if (!message) {
+        return;
+      }
+      this.view.addMessages([message]);
+    }, MessagesStateActions.ADD_MESSAGE);
   }
 
-  public update(event: Action): void {
-    if (
-      !(
-        event.type === ActionType.openChat &&
-        this.validator.validate(ValidatorTypes.string, event.data)
-      )
-    ) {
-      return;
-    }
-    const login = event.data;
-    this.view.createBlock(login, (submitEvent: SubmitEvent) => {
-      submitEvent.preventDefault();
+  public getElement(): HTMLDivElement {
+    return this.view.getElement();
+  }
+
+  private onOpenChat(login: string): void {
+    this.view.createBlock(login, (event: SubmitEvent) => {
+      event.preventDefault();
       const data = this.view.getFormData();
       this.messageService.sendMessage(data, login);
     });
@@ -56,9 +49,5 @@ export class MessageBlock implements Component, Observer {
       login,
       this.view.addMessages.bind(this.view)
     );
-  }
-
-  public getElement(): HTMLDivElement {
-    return this.view.getElement();
   }
 }
