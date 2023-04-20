@@ -2,7 +2,7 @@ import type { Injectable } from "@/services/di-container/di-container-types";
 import { ServiceName } from "@/services/di-container/di-container-types";
 import { DIContainer } from "@/services/di-container/di-container";
 import { ResponseTypes } from "@/services/websocket/websocket-types";
-import { MessageHistoryStore } from "@/services/message-service/message-history-store";
+import { MessageHistoryStore } from "@/services/message-service/message-store/message-history-store";
 import { ValidatorTypes } from "@/services/validator/validator-types";
 import type {
   Message,
@@ -12,7 +12,7 @@ import {
   MessagesStateActions,
   MessagesStateKeys,
 } from "@/services/message-service/message-types";
-import { MessageCountStore } from "@/services/message-service/message-count-store";
+import { MessageCountStore } from "@/services/message-service/message-store/message-count-store";
 import { EMPTY_STRING, ONE } from "@/constants/constants";
 import { STATUS_TYPES } from "@/services/message-service/message-constants";
 
@@ -100,6 +100,10 @@ export class MessageService implements Injectable {
         ) {
           return;
         }
+        this.historyStore.dispatch({
+          type: MessagesStateActions.SET_MESSAGES,
+          payload: response.messages,
+        });
         callback(response.messages);
       },
       error: (error: string) => console.error(error),

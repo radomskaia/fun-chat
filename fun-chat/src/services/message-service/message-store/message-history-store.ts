@@ -5,7 +5,7 @@ import type {
 } from "@/services/message-service/message-types";
 import { MessagesStateKeys } from "@/services/message-service/message-types";
 import { StoreController } from "@/Store/store-controller";
-import { messageStoreReducer } from "@/services/message-service/message-store-reduser";
+import { messageStoreReducer } from "@/services/message-service/message-store/message-store-reduser";
 
 export class MessageHistoryStore extends StoreController<
   MessagesState,

@@ -1,8 +1,8 @@
 import type { Component } from "@/services/router/router-type.js";
 import { UserItemView } from "@/components/user-item/user-item-view";
-import { MessageCountStore } from "@/services/message-service/message-count-store";
+import { MessageCountStore } from "@/services/message-service/message-store/message-count-store";
 import { ZERO } from "@/constants/constants";
-import { MessageHistoryStore } from "@/services/message-service/message-history-store";
+import { MessageHistoryStore } from "@/services/message-service/message-store/message-history-store";
 import { MessagesStateActions } from "@/services/message-service/message-types";
 
 export class UserItem implements Component {

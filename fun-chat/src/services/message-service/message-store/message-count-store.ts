@@ -1,6 +1,6 @@
 import { StoreController } from "@/Store/store-controller";
 import type { CountState } from "@/services/message-service/message-types";
-import { messageCountStoreReducer } from "@/services/message-service/message-count-reduser";
+import { messageCountStoreReducer } from "@/services/message-service/message-store/message-count-reduser";
 
 export class MessageCountStore extends StoreController<
   CountState,
