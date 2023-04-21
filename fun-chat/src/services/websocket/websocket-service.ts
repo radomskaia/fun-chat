@@ -16,7 +16,8 @@ export class WebSocketService implements Injectable {
 
   private responseActions = new Map<
     string,
-    { error?: (error: string) => void; action: (data?: unknown) => void }
+    | { error?: (error: string) => void; action: (data?: unknown) => void }
+    | { action: (data?: unknown) => void }[]
   >();
 
   private diContainer = DIContainer.getInstance();
@@ -51,7 +52,12 @@ export class WebSocketService implements Injectable {
       action: (data?: unknown) => void;
     }
   ): void {
-    this.responseActions.set(type, action);
+    const stack = this.responseActions.get(type);
+    if (stack && Array.isArray(stack)) {
+      stack.push(action);
+    } else {
+      this.responseActions.set(type, [action]);
+    }
   }
 
   private connect(): void {
@@ -94,6 +100,12 @@ export class WebSocketService implements Injectable {
     const data = JSON.parse(event.data);
     const id: string = data.id || data.type;
     const action = this.responseActions.get(id);
+    if (Array.isArray(action)) {
+      action.forEach((item) => {
+        item.action(data.payload);
+      });
+      return;
+    }
     if (data.type === ResponseTypes.ERROR && action?.error) {
       action.error(data.payload.error);
     } else {
