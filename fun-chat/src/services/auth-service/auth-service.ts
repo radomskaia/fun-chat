@@ -8,6 +8,7 @@ import { GlobalStoreKeys } from "@/Store/global-store/global-store-types";
 import type { Observer } from "@/services/event-emitter/event-emitter-types";
 import { ActionType } from "@/services/event-emitter/event-emitter-types";
 import { GlobalStore } from "@/Store/global-store/global-store";
+import { LoginErrorModal } from "@/components/modal/login-error-modal";
 
 export class AuthService implements Injectable, Observer {
   public name = ServiceName.USER_SERVICE;
@@ -20,10 +21,13 @@ export class AuthService implements Injectable, Observer {
 
   private router = DIContainer.getInstance().getService(ServiceName.ROUTER);
 
+  private modal;
+
   constructor() {
     DIContainer.getInstance()
       .getService(ServiceName.EVENT_EMITTER)
       .subscribe(ActionType.openSocket, this);
+    this.modal = new LoginErrorModal();
   }
 
   public login(authDataArgument?: AuthData | null): void {
@@ -46,7 +50,9 @@ export class AuthService implements Injectable, Observer {
         }
         this.router.navigateTo(PAGE_PATH.MAIN);
       },
-      error: (error: string) => console.info(error),
+      error: (error: string) => {
+        this.modal.showModal(error);
+      },
     });
   }
 
