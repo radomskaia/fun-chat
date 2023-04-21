@@ -13,7 +13,7 @@ import {
   MessagesStateKeys,
 } from "@/services/message-service/message-types";
 import { MessageCountStore } from "@/services/message-service/message-store/message-count-store";
-import { EMPTY_STRING, ONE } from "@/constants/constants";
+import { EMPTY_STRING, ONE, ZERO } from "@/constants/constants";
 import { STATUS_TYPES } from "@/services/message-service/message-constants";
 
 export class MessageService implements Injectable {
@@ -113,19 +113,30 @@ export class MessageService implements Injectable {
   public changeMessageStatus(
     messageId: string,
     status: keyof typeof STATUS_TYPES,
-    callback: (data: Pick<Message, "id" | "status">) => void
+    callback?: (data: Pick<Message, "id" | "status">) => void
   ): void {
     const data = {
       message: {
         id: messageId,
       },
     };
+    const login = this.historyStore.getState(
+      MessagesStateKeys.DIALOG_ID
+    )?.login;
+    if (login && status === STATUS_TYPES.READ) {
+      this.countStore.dispatch({
+        type: login,
+        payload: ZERO,
+      });
+    }
     this.websocketService.requestToServer(ResponseTypes[status], data, {
       action: (response: unknown): void => {
         if (!this.validator.validate(ValidatorTypes.messagePayload, response)) {
           return;
         }
-        callback(response.message);
+        if (callback) {
+          callback(response.message);
+        }
       },
       error: (error: string) => console.error(error),
     });
@@ -166,6 +177,7 @@ export class MessageService implements Injectable {
         type: MessagesStateActions.ADD_MESSAGE,
         payload: [data.message.id, data.message],
       });
+      this.changeMessageStatus(data.message.id, STATUS_TYPES.READ);
     } else {
       const key = data.message.from;
       const count = this.countStore.getState();
