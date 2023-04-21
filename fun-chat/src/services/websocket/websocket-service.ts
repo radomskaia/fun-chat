@@ -7,6 +7,7 @@ import {
 import { ResponseTypes } from "@/services/websocket/websocket-types";
 import { DIContainer } from "@/services/di-container/di-container";
 import { ActionType } from "@/services/event-emitter/event-emitter-types";
+import { ReconnectModal } from "@/components/modal/reconnect-modal";
 
 export class WebSocketService implements Injectable {
   public name = ServiceName.WEBSOCKET;
@@ -21,6 +22,8 @@ export class WebSocketService implements Injectable {
   private diContainer = DIContainer.getInstance();
 
   private url = API_URL;
+
+  private reconnectModal = new ReconnectModal();
 
   constructor() {
     this.socket = new WebSocket(this.url);
@@ -54,16 +57,17 @@ export class WebSocketService implements Injectable {
   private connect(): void {
     if (this.socket.readyState === WebSocket.CLOSED) {
       this.socket = new WebSocket(this.url);
+      this.reconnectModal.showModal();
     }
 
     this.socket.addEventListener("open", () => {
       this.diContainer
         .getService(ServiceName.EVENT_EMITTER)
         .notify({ type: ActionType.openSocket });
+      this.reconnectModal.close();
     });
 
     this.socket.addEventListener("close", () => {
-      console.info("disconnected");
       setTimeout(() => {
         this.connect();
       }, RECONNECT_INTERVAL);
